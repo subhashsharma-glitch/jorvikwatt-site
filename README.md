@@ -73,13 +73,10 @@ To redeploy after a change: cd worker && npx wrangler deploy.
 
 Subhash approved publishing on 31 December 2026. Done: CNAME file added, noindex removed, go-live robots.txt in place, pricing removed, Worker deployed, Turnstile enabled.
 
-## Sample report preview and go-live
+## Sample report
 
-sample-report.html and assets/sample-report-jorvik-watt.pdf are on the sample-report-preview branch for approval. Do not merge or publish them until Subhash approves.
+Subhash approved publishing the sample report on 31 December 2026. sample-report.html is indexable and is included in sitemap.xml. Keep the visible "Sample report – example data" label on both the page and the PDF. The "Prepared for" details are fictional sample details.
 
-The preview page has <meta name="robots" content="noindex, nofollow">.
-After approval, make the page indexable by removing that robots meta tag and its preceding preview comment from sample-report.html. Keep the canonical URL https://jorvikwatt.co.uk/sample-report.html and the entry in sitemap.xml, and make sure robots.txt still allows crawling. Then merge to main and resubmit the sitemap in Search Console if desired. Keep the visible "Sample report – example data" label on both the page and the PDF.
-
-The PDF is printed from sample-report.html using headless Chromium and the print rules in assets/css/sample-report.css. If the report content changes, regenerate the PDF from the same page.
+The PDF is printed from sample-report.html using headless Chromium and the print rules in assets/css/sample-report.css, with a running header showing "Sample Customer · Report JW-SAMPLE-001-20261231" and page numbers in the footer. If the report content changes, regenerate the PDF from the same page.
 
 On this sample report page only, the footer omits the operator's personal name and village to keep the sample anonymised.

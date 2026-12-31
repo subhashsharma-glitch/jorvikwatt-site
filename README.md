@@ -1,6 +1,6 @@
 # Jorvik Watt website (preview)
 
-Static website for **Jorvik Watt** (Subhash Sharma trading as Jorvik Watt), a sole-trader energy-planning service near York, North Yorkshire.
+Static website for **Jorvik Watt** (Subhash Sharma trading as Jorvik Watt), a sole-trader energy-planning service in York, North Yorkshire.
 
 > **Status: LIVE** on https://jorvikwatt.co.uk (custom domain set via the CNAME file).
 > The site is indexable: robots.txt allows all crawlers and points to the sitemap.

@@ -3,8 +3,6 @@
 // send_email binding. Nothing is stored: no database, no KV, no logs of form content.
 import { EmailMessage } from "cloudflare:email";
 
-// Must be a verified Email Routing destination address, not a custom routing address.
-const TO = "subhashsharma@gmail.com";
 const FROM_ADDRESS = "enquiries@jorvikwatt.co.uk";
 const FROM = "Jorvik Watt website <" + FROM_ADDRESS + ">";
 const MIN_FILL_MS = 3000;          // reject forms submitted faster than 3 seconds
@@ -181,6 +179,13 @@ export default {
       "",
       "Reply to this email to answer " + f.name + ".",
     ].join("\n");
+
+    // The recipient comes only from the ENQUIRY_TO Worker secret.
+    const TO = String(env.ENQUIRY_TO || "").trim();
+    if (!validEmail(TO)) {
+      console.error(JSON.stringify({ event: "enquiry_email_failed", code: "ENQUIRY_TO_MISSING_OR_INVALID" }));
+      return json({ ok: false, error: "Sorry, your enquiry couldn't be sent. Please email hello@jorvikwatt.co.uk." }, 502, origin, env);
+    }
 
     const raw = buildMime({
       from: FROM,

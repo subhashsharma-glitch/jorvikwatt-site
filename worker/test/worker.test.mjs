@@ -12,6 +12,7 @@ function mkEnv(over = {}) {
     env: {
       EMAIL: { send: async (m) => { sent.push(m); return { messageId: "x" }; } },
       ENQUIRY_LIMIT: { limit: async () => ({ success: true }) },
+      ENQUIRY_TO: "inbox@example.com",
       ALLOWED_ORIGINS: "https://jorvikwatt.co.uk,https://www.jorvikwatt.co.uk,https://subhashsharma-glitch.github.io",
       ...over,
     },
@@ -37,10 +38,10 @@ test("valid enquiry is emailed to the verified inbox", async () => {
   assert.deepEqual(await r.json(), { ok: true });
   assert.equal(r.headers.get("Access-Control-Allow-Origin"), ORIGIN);
   assert.equal(sent.length, 1);
-  assert.equal(sent[0].to, "subhashsharma@gmail.com");
+  assert.equal(sent[0].to, "inbox@example.com");
   assert.equal(sent[0].from, "enquiries@jorvikwatt.co.uk");
   assert.match(sent[0].raw, /From: Jorvik Watt website <enquiries@jorvikwatt.co.uk>\r\n/);
-  assert.match(sent[0].raw, /To: subhashsharma@gmail.com\r\n/);
+  assert.match(sent[0].raw, /To: inbox@example.com\r\n/);
   assert.match(sent[0].raw, /Message-ID: <[^>]+@jorvikwatt.co.uk>\r\n/);
   assert.match(sent[0].raw, /Date: .+\r\n/);
   const raw = sent[0].raw;
@@ -127,4 +128,13 @@ test("GET not allowed, health ok", async () => {
 test("non-ascii subject encoded", () => {
   const m = buildMime({ from: "a", to: "hello@jorvikwatt.co.uk", replyTo: "b@example.com", subject: "Enquiry from Zoë", text: "héllo" });
   assert.match(m, /Subject: =\?UTF-8\?B\?/);
+});
+
+test("missing or invalid recipient secret sends nothing", async () => {
+  for (const value of [undefined, "", "not an email", "a@example.com\r\nBcc: b@example.com"]) {
+    const { env, sent } = mkEnv({ ENQUIRY_TO: value });
+    const r = await worker.fetch(post({ ...good(), to: "other@example.com", ENQUIRY_TO: "other@example.com" }), env);
+    assert.equal(r.status, 502);
+    assert.equal(sent.length, 0);
+  }
 });

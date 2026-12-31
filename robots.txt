@@ -1,4 +1,4 @@
-# PREVIEW: block all crawlers.
-# GO-LIVE: replace this file's contents with robots-golive.txt (see README).
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://jorvikwatt.co.uk/sitemap.xml

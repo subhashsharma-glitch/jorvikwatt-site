@@ -2,10 +2,8 @@
 
 Static website for **Jorvik Watt** (Subhash Sharma trading as Jorvik Watt), a sole-trader energy-planning service near York, North Yorkshire.
 
-> **Status: PREVIEW ONLY.** The site is published on GitHub Pages at
-> https://subhashsharma-glitch.github.io/jorvikwatt-site/ with no custom domain.
-> Every page carries `<meta name="robots" content="noindex">` and `robots.txt` disallows all crawlers.
-> Nothing goes live on jorvikwatt.co.uk until Subhash approves publishing in his own words.
+> **Status: LIVE** on https://jorvikwatt.co.uk (custom domain set via the CNAME file).
+> The site is indexable: robots.txt allows all crawlers and points to the sitemap.
 
 ## Pages
 
@@ -35,16 +33,9 @@ All links and asset paths are relative, so the site works both under the `/jorvi
 - Favicon: `assets/img/favicon.svg` plus `favicon.ico` / `favicon-32.png` fallbacks and `apple-touch-icon.png`
 - Social image: `assets/img/og-image.png` (1200×630)
 
-## Pricing toggle (optional section)
+## Pricing
 
-The pricing section on the home page (and the pricing link on the farms & businesses page) is an **optional draft**.
-Edit `assets/js/site-config.js`:
-
-```js
-showPricing: true,   // false hides every pricing section
-```
-
-The preview shows it, labelled "Draft option: pricing not confirmed". The figures come from the business plan: a 30-day pilot at £99, then £59 per site per month excluding VAT. Note: the sections are in the HTML and hidden by JavaScript, so visitors with JavaScript off would still see them.
+There is no pricing on the site. Subhash chose "get in touch for a quote", so the home page has a "Get in touch for a quote" call to action linking to the Contact page. showPricing in assets/js/site-config.js is false and no pricing markup remains.
 
 ## Enquiry form and Worker
 
@@ -71,46 +62,12 @@ After a successful send, the page shows an on-page confirmation: "Thank you. You
 
 The Worker does **not** send a confirmation email to the visitor. Cloudflare's Email Service pricing (checked 31 December 2026) says that on the Workers Free plan, Email Sending can send **only to verified destination addresses** in the account. Sending to any other recipient, such as an arbitrary visitor, needs the **Workers Paid plan** (3,000 emails a month included, then $0.35 per 1,000). So there is no free Cloudflare way to email arbitrary visitors, and no paid or third-party service has been added.
 
-### Deploying the Worker (not done yet)
+### Deployment status
 
-No Cloudflare credentials were used while building this, and the Worker has **not** been deployed. It was tested locally with `wrangler dev` and unit tests.
+The Worker is deployed as jorvikwatt-enquiry at https://jorvikwatt-enquiry.jorvikwatt.workers.dev (the account's workers.dev subdomain is jorvikwatt). Bindings: EMAIL (send_email, destination hello@jorvikwatt.co.uk), ENQUIRY_LIMIT (5 per 60 seconds), ALLOWED_ORIGINS, and the secret TURNSTILE_SECRET. A managed Turnstile widget covers jorvikwatt.co.uk, www.jorvikwatt.co.uk and subhashsharma-glitch.github.io, and its site key is in assets/js/site-config.js. enquiryEndpoint points at the Worker.
 
-1. In Cloudflare, make sure Email Routing is enabled for jorvikwatt.co.uk and that **hello@jorvikwatt.co.uk** exists as a routing rule to the verified destination **subhashsharma@gmail.com**. The destination address must be verified, or sending fails.
-2. From the `worker/` folder, log in and deploy:
-   ```sh
-   cd worker
-   npx wrangler login
-   npx wrangler deploy
-   ```
-   Alternatively, create a Worker named `jorvikwatt-enquiry` in the dashboard and paste in `worker/src/index.js`, then add the bindings below in Settings.
-3. Check the bindings (wrangler creates them from `wrangler.toml`):
-   - `EMAIL`: send_email, destination address `hello@jorvikwatt.co.uk`
-   - `ENQUIRY_LIMIT`: rate limit, 5 per 60 seconds
-   - `ALLOWED_ORIGINS`: the three origins above
-4. URL: by default the Worker is at `https://jorvikwatt-enquiry.<your-subdomain>.workers.dev`. The form posts to that URL plus `/enquiry` (any path works for POST). A route such as `jorvikwatt.co.uk/api/enquiry` is only possible once jorvikwatt.co.uk is on Cloudflare **and** proxied to the Worker, which conflicts with GitHub Pages hosting unless the DNS record is proxied. The workers.dev URL is the simplest option.
-5. Put the Worker URL in `enquiryEndpoint` in `assets/js/site-config.js` and commit.
-6. Optional Turnstile: in the Cloudflare dashboard, go to Turnstile, add a widget for jorvikwatt.co.uk and subhashsharma-glitch.github.io, put the site key in `turnstileSiteKey`, and run `npx wrangler secret put TURNSTILE_SECRET`.
-7. Optional extra rate limit: if the site is proxied through Cloudflare, add a WAF rate-limiting rule for the Worker path, for example 5 requests per 10 seconds per IP, action Block.
-8. Send a test enquiry from the preview and check it arrives in Gmail.
+To redeploy after a change: cd worker && npx wrangler deploy.
 
-## Go-live checklist
+## Go-live record
 
-Only after Subhash approves publishing in his own words:
-
-1. **Custom domain:** add a file named `CNAME` in the repository root containing `jorvikwatt.co.uk`, or set the custom domain in the repository's Pages settings.
-2. **Cloudflare DNS** for jorvikwatt.co.uk (DNS only, grey cloud):
-   - `A` `@` `185.199.108.153`
-   - `A` `@` `185.199.109.153`
-   - `A` `@` `185.199.110.153`
-   - `A` `@` `185.199.111.153`
-   - `CNAME` `www` `subhashsharma-glitch.github.io`
-   - Redirect jorvikwatt.uk and jorvikwatt.com to https://jorvikwatt.co.uk (for example with Cloudflare redirect rules).
-3. **Remove noindex:** delete the line `<meta name="robots" content="noindex">` from every HTML file (one line per page, marked with a PREVIEW comment).
-4. **robots.txt:** copy `robots-golive.txt` over `robots.txt` (allows crawling and points to the sitemap).
-5. **Enforce HTTPS:** in the repository's Pages settings, tick "Enforce HTTPS" once the certificate has been issued.
-6. **Pricing:** choose whether to show pricing and set `showPricing` in `assets/js/site-config.js`.
-7. **Form backend:** deploy the Worker as above and set `enquiryEndpoint`. Decide whether to enable Turnstile.
-8. **Review** the draft privacy notice (including retention periods) and draft terms, and complete ICO registration.
-9. Submit the sitemap in Google Search Console.
-
-Steps 3 and 4 are the single switch to make the site indexable.
+Subhash approved publishing on 31 December 2026. Done: CNAME file added, noindex removed, go-live robots.txt in place, pricing removed, Worker deployed, Turnstile enabled.

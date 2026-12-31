@@ -19,6 +19,7 @@ Static website for **Jorvik Watt** (Subhash Sharma trading as Jorvik Watt), a so
 | Privacy notice (draft) | `privacy.html` |
 | Terms (draft) | `terms.html` |
 | Sample report | sample-report.html |
+| FAQ | faq.html |
 | Not found | `404.html` |
 
 All links and asset paths are relative, so the site works both under the `/jorvikwatt-site/` preview path and at the root of jorvikwatt.co.uk. Canonical URLs, the sitemap and Open Graph URLs point at `https://jorvikwatt.co.uk/`.
@@ -80,3 +81,7 @@ Subhash approved publishing the sample report on 31 December 2026. sample-report
 The PDF is printed from sample-report.html using headless Chromium and the print rules in assets/css/sample-report.css, with a running header showing "Sample Customer · Report JW-SAMPLE-001-20261231" and page numbers in the footer. If the report content changes, regenerate the PDF from the same page.
 
 On this sample report page only, the footer omits the operator's personal name and village to keep the sample anonymised.
+
+## FAQ preview
+
+faq.html is a preview and has noindex. After approval, remove the robots meta tag and its preceding preview comment from faq.html before merging to main, so that the page can be indexed.

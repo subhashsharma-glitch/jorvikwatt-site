@@ -83,10 +83,5 @@ The PDF is printed from sample-report.html using headless Chromium and the print
 
 On this sample report page only, the footer omits the operator's personal name and village to keep the sample anonymised.
 
-## FAQ preview
-
-faq.html is a preview and has noindex. After approval, remove the robots meta tag and its preceding preview comment from faq.html before merging to main, so that the page can be indexed.
-
-## Smart meter data guide preview
-
-meter-data.html is a preview and has noindex. After approval, remove its robots meta tag and the preceding preview comment before merging to main.
+## FAQ and smart meter data guide
+Subhash approved publishing faq.html and meter-data.html on 31 December 2026. Both pages are indexable. The visible FAQ answers and the FAQPage JSON-LD must always match.

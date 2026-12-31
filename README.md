@@ -20,6 +20,7 @@ Static website for **Jorvik Watt** (Subhash Sharma trading as Jorvik Watt), a so
 | Terms (draft) | `terms.html` |
 | Sample report | sample-report.html |
 | FAQ | faq.html |
+| How to get your smart meter data | meter-data.html |
 | Not found | `404.html` |
 
 All links and asset paths are relative, so the site works both under the `/jorvikwatt-site/` preview path and at the root of jorvikwatt.co.uk. Canonical URLs, the sitemap and Open Graph URLs point at `https://jorvikwatt.co.uk/`.
@@ -85,3 +86,7 @@ On this sample report page only, the footer omits the operator's personal name a
 ## FAQ preview
 
 faq.html is a preview and has noindex. After approval, remove the robots meta tag and its preceding preview comment from faq.html before merging to main, so that the page can be indexed.
+
+## Smart meter data guide preview
+
+meter-data.html is a preview and has noindex. After approval, remove its robots meta tag and the preceding preview comment before merging to main.

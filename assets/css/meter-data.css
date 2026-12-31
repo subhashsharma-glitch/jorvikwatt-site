@@ -1,0 +1,15 @@
+/* Smart meter data guide */
+.md-content{max-width:940px;min-width:0;margin-left:auto;margin-right:auto}
+section.md-section{padding:40px 0;scroll-margin-top:80px}
+.md-toc ul{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;padding:0;margin:18px 0 0}
+.md-toc a{font-weight:600}
+.md-list{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:22px}
+.md-card{min-width:0;scroll-margin-top:90px}
+.section-alt .md-card{background:#fff}
+.md-card p:last-child{margin-bottom:0}
+.md-sources{font-size:.92rem;font-weight:600;margin-bottom:8px}
+.md-card a,.md-content a{overflow-wrap:anywhere}
+.md-content h3{scroll-margin-top:90px}
+#send h3{margin-top:30px}
+.md-content pre{max-width:100%;overflow-x:auto;background:var(--navy);color:#fff;padding:16px 18px;border-radius:10px;font-size:.9rem;line-height:1.6;margin:0 0 20px}
+.md-content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}

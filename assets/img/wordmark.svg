@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" role="img" aria-label="Jorvik Watt">
+  <rect width="64" height="64" rx="14" fill="#16243F"/>
+  <path d="M14 40a18 18 0 0 1 36 0" fill="none" stroke="#F2B33D" stroke-width="4" stroke-linecap="round"/>
+  <g stroke="#F2B33D" stroke-width="3" stroke-linecap="round">
+    <path d="M32 13v4"/><path d="M17.5 19.5l2.8 2.8"/><path d="M46.5 19.5l-2.8 2.8"/><path d="M9 40h4"/><path d="M51 40h4"/>
+  </g>
+  <path d="M35 27 24 43h7l-2 11 11-16h-7z" fill="#F2B33D"/>
+  <path d="M12 50h40" stroke="#F2B33D" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+  <text x="78" y="42" font-family="Georgia, 'Liberation Serif', serif" font-size="32" fill="#16243F">Jorvik <tspan font-weight="bold">Watt</tspan></text>
+</svg>

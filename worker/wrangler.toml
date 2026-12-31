@@ -1,0 +1,26 @@
+# Jorvik Watt enquiry form Worker.
+# Deploy from this folder with: npx wrangler deploy
+name = "jorvikwatt-enquiry"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Sends each enquiry to the verified destination address only.
+[[send_email]]
+name = "EMAIL"
+destination_address = "hello@jorvikwatt.co.uk"
+
+# Per-IP rate limit: 5 requests per 60 seconds, per Cloudflare location.
+# namespace_id is any positive integer unique within the account.
+[[ratelimits]]
+name = "ENQUIRY_LIMIT"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 5
+  period = 60
+
+[vars]
+ALLOWED_ORIGINS = "https://jorvikwatt.co.uk,https://www.jorvikwatt.co.uk,https://subhashsharma-glitch.github.io"
+
+# Optional Turnstile secret (do NOT put it in this file):
+#   npx wrangler secret put TURNSTILE_SECRET

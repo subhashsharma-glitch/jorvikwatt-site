@@ -5,10 +5,11 @@ main = "src/index.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
 
-# Sends each enquiry to the verified destination address only.
+# Sends each enquiry directly to the verified destination address only.
+# hello@jorvikwatt.co.uk is a routing rule, not a verified destination.
 [[send_email]]
 name = "EMAIL"
-destination_address = "hello@jorvikwatt.co.uk"
+destination_address = "subhashsharma@gmail.com"
 
 # Per-IP rate limit: 5 requests per 60 seconds, per Cloudflare location.
 # namespace_id is any positive integer unique within the account.

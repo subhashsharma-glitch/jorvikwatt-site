@@ -30,14 +30,19 @@ function post(body, origin = ORIGIN, headers = {}) {
   });
 }
 
-test("valid enquiry is emailed to hello@", async () => {
+test("valid enquiry is emailed to the verified inbox", async () => {
   const { env, sent } = mkEnv();
   const r = await worker.fetch(post(good()), env);
   assert.equal(r.status, 200);
   assert.deepEqual(await r.json(), { ok: true });
   assert.equal(r.headers.get("Access-Control-Allow-Origin"), ORIGIN);
   assert.equal(sent.length, 1);
-  assert.equal(sent[0].to, "hello@jorvikwatt.co.uk");
+  assert.equal(sent[0].to, "subhashsharma@gmail.com");
+  assert.equal(sent[0].from, "enquiries@jorvikwatt.co.uk");
+  assert.match(sent[0].raw, /From: Jorvik Watt website <enquiries@jorvikwatt.co.uk>\r\n/);
+  assert.match(sent[0].raw, /To: subhashsharma@gmail.com\r\n/);
+  assert.match(sent[0].raw, /Message-ID: <[^>]+@jorvikwatt.co.uk>\r\n/);
+  assert.match(sent[0].raw, /Date: .+\r\n/);
   const raw = sent[0].raw;
   assert.match(raw, /Reply-To: person@example.com/);
   const body = raw.split("\r\n\r\n")[1].replace(/\r\n/g, "");

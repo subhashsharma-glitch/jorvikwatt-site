@@ -39,10 +39,10 @@ There is no pricing on the site. Subhash chose "get in touch for a quote", so th
 
 ## Enquiry form and Worker
 
-The contact page has a native form on the site itself. It POSTs JSON to a small Cloudflare Worker in `worker/`, which emails the enquiry to **hello@jorvikwatt.co.uk**. Email Routing then forwards that to Subhash's Gmail. There is no database, nothing is stored, and no third-party form service is used.
+The contact page has a native form on the site itself. It POSTs JSON to a small Cloudflare Worker in `worker/`, which emails the enquiry directly from enquiries@jorvikwatt.co.uk to Subhash's verified inbox, the same inbox that receives mail sent to **hello@jorvikwatt.co.uk**. Cloudflare requires a verified destination address; a custom Email Routing address such as hello@ cannot be used as the destination. There is no database, nothing is stored, and no third-party form service is used.
 
 - `worker/src/index.js`: the Worker. It builds a MIME message in the Worker and sends it with the `send_email` binding (`EmailMessage` from `cloudflare:email`). No npm dependencies.
-- `worker/wrangler.toml`: configuration, including the `send_email` binding restricted to `destination_address = "hello@jorvikwatt.co.uk"`, the rate-limiting binding and allowed origins.
+- `worker/wrangler.toml`: configuration, including the `send_email` binding restricted to `destination_address (the verified inbox)`, the rate-limiting binding and allowed origins.
 - `worker/test/worker.test.mjs`: unit tests with a mocked email binding. Run `cd worker && node --test test/worker.test.mjs`.
 
 Protections:
@@ -64,7 +64,7 @@ The Worker does **not** send a confirmation email to the visitor. Cloudflare's E
 
 ### Deployment status
 
-The Worker is deployed as jorvikwatt-enquiry at https://jorvikwatt-enquiry.jorvikwatt.workers.dev (the account's workers.dev subdomain is jorvikwatt). Bindings: EMAIL (send_email, destination hello@jorvikwatt.co.uk), ENQUIRY_LIMIT (5 per 60 seconds), ALLOWED_ORIGINS, and the secret TURNSTILE_SECRET. A managed Turnstile widget covers jorvikwatt.co.uk, www.jorvikwatt.co.uk and subhashsharma-glitch.github.io, and its site key is in assets/js/site-config.js. enquiryEndpoint points at the Worker.
+The Worker is deployed as jorvikwatt-enquiry at https://jorvikwatt-enquiry.jorvikwatt.workers.dev (the account's workers.dev subdomain is jorvikwatt). Bindings: EMAIL (send_email, destination is the verified inbox), ENQUIRY_LIMIT (5 per 60 seconds), ALLOWED_ORIGINS, and the secret TURNSTILE_SECRET. A managed Turnstile widget covers jorvikwatt.co.uk, www.jorvikwatt.co.uk and subhashsharma-glitch.github.io, and its site key is in assets/js/site-config.js. enquiryEndpoint points at the Worker.
 
 To redeploy after a change: cd worker && npx wrangler deploy.
 

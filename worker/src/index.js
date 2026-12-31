@@ -1,10 +1,12 @@
 // Jorvik Watt enquiry form Worker.
-// Receives the enquiry form POST and emails it to hello@jorvikwatt.co.uk via the
+// Receives the enquiry form POST and emails it directly to our verified inbox via the
 // send_email binding. Nothing is stored: no database, no KV, no logs of form content.
 import { EmailMessage } from "cloudflare:email";
 
-const TO = "hello@jorvikwatt.co.uk";
-const FROM = "Jorvik Watt website <hello@jorvikwatt.co.uk>";
+// Must be a verified Email Routing destination address, not a custom routing address.
+const TO = "subhashsharma@gmail.com";
+const FROM_ADDRESS = "enquiries@jorvikwatt.co.uk";
+const FROM = "Jorvik Watt website <" + FROM_ADDRESS + ">";
 const MIN_FILL_MS = 3000;          // reject forms submitted faster than 3 seconds
 const MAX_FORM_AGE_MS = 24 * 60 * 60 * 1000;
 const MAX_BODY_BYTES = 20000;
@@ -51,7 +53,7 @@ function encodeHeader(str) {
 
 export function buildMime({ from, to, replyTo, subject, text }) {
   const id = crypto.randomUUID();
-  const domain = to.split("@")[1] || "jorvikwatt.co.uk";
+  const domain = "jorvikwatt.co.uk";
   return [
     "From: " + from,
     "To: " + to,
@@ -189,9 +191,20 @@ export default {
     });
 
     try {
-      await env.EMAIL.send(new EmailMessage("hello@jorvikwatt.co.uk", TO, raw));
+      await env.EMAIL.send(new EmailMessage(FROM_ADDRESS, TO, raw));
     } catch (e) {
-      console.error("Enquiry email failed", e && e.code ? e.code : "unknown");
+      // Log the error only, with email addresses and any form content removed.
+      let detail = String((e && e.message) || "");
+      for (const value of [...Object.values(f), TO].filter(Boolean).sort((a, b) => b.length - a.length)) {
+        detail = detail.split(value).join("[redacted]");
+      }
+      detail = detail.replace(/[^\s<>"'(),;:]+@[^\s<>"'(),;:]+/g, "[email]").replace(/[\r\n]+/g, " ").slice(0, 500);
+      console.error(JSON.stringify({
+        event: "enquiry_email_failed",
+        name: String((e && e.name) || "Error"),
+        code: String((e && e.code) || "unknown"),
+        detail,
+      }));
       return json({ ok: false, error: "Sorry, your enquiry couldn't be sent. Please email hello@jorvikwatt.co.uk." }, 502, origin, env);
     }
     return json({ ok: true }, 200, origin, env);

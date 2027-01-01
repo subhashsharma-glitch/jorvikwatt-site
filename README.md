@@ -85,3 +85,7 @@ On this sample report page only, the footer omits the operator's personal name a
 
 ## FAQ and smart meter data guide
 Subhash approved publishing faq.html and meter-data.html on 31 December 2026. Both pages are indexable. The visible FAQ answers and the FAQPage JSON-LD must always match.
+
+## Festive banner
+
+The home-page festive banner switches automatically on Europe/London dates, with inclusive start and end dates. The schedule is in assets/js/festive.js and currently runs through 2 January 2028; add later dates there after checking a reliable source. Styling is in assets/css/festive.css. Preview with ?date=YYYY-MM-DD or ?festive=<id>. The banner is not dismissible, as on the other sites. The static fallback in index.html is only for visitors without JavaScript.
